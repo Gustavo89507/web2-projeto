@@ -1,10 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>Meu Projeto Web II</title>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
 </head>
 <body>
-  <ha1>Meu primeiro site online</ha1>
-  <p>Disciplina Desenvolvimento Web II</p>
+
+<h2>Cadastro</h2>
+
+<form id="formCadastro">
+    <label>Nome:</label><br>
+    <input type="text" id="nome" required><br><br>
+
+    <label>E-mail:</label><br>
+    <input type="email" id="email" required><br><br>
+
+    <label>Telefone:</label><br>
+    <input type="tel" id="telefone" required><br><br>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<h3>Dados cadastrados:</h3>
+<p id="resultado"></p>
+
+<script>
+    document.getElementById("formCadastro").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Variáveis
+        let nome = document.getElementById("nome").value;
+        let email = document.getElementById("email").value;
+        let telefone = document.getElementById("telefone").value;
+
+        // Exibir na página
+        document.getElementById("resultado").innerHTML =
+            "Nome: " + nome + "<br>" +
+            "E-mail: " + email + "<br>" +
+            "Telefone: " + telefone;
+    });
+</script>
+
 </body>
 </html>
